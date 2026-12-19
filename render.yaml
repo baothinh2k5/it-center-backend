@@ -1,10 +1,9 @@
 services:
   - type: web
     name: it-center-backend
-    runtime: node
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     plan: free
-    buildCommand: npm install
-    startCommand: npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV

@@ -47,20 +47,22 @@ git push -u origin main
 
 ---
 
-## Phần 3: Triển khai Backend lên Render (Bước 6)
+## Phần 3: Triển khai Backend lên Render bằng Docker (Bước 6)
+
+Dự án đã có sẵn `Dockerfile`, `.dockerignore` và `render.yaml` cấu hình `runtime: docker`.
 
 1. Truy cập **https://dashboard.render.com** và đăng nhập bằng tài khoản **GitHub**.
 2. Bấm **New +** → chọn **Web Service**.
 3. Chọn repository **`it-center-backend`** vừa đẩy lên ở Phần 2 → bấm **Connect**.
-4. Điền cấu hình (hoặc Render sẽ tự nhận diện từ file `render.yaml`):
+4. Điền cấu hình (Render sẽ tự phát hiện `Dockerfile`):
    - **Name:** `it-center-backend` *(tùy chọn)*
-   - **Language / Runtime:** `Node`
+   - **Language / Runtime:** `Docker`
    - **Branch:** `main`
    - **Root Directory:** *(để trống)*
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
+   - **Dockerfile Path:** `./Dockerfile`
    - **Instance Type:** `Free`
-5. Bấm **Deploy Web Service** và đợi 1–2 phút đến khi trạng thái chuyển sang **Live** (màu xanh).
+   - *(Trong mục Advanced → Health Check Path điền `/health`)*
+5. Bấm **Deploy Web Service** và đợi 1–2 phút để Render build Docker image và chuyển sang trạng thái **Live** (màu xanh).
 6. Copy đường dẫn Internet do Render cấp, có dạng:
    `https://it-center-backend-xxxx.onrender.com`
 
